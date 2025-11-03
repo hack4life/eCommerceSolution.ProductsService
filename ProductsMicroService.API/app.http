@@ -1,0 +1,51 @@
+﻿@baseUrl = https://localhost:7013/api/products
+@json = application/json
+
+### 🧾 Get all products
+GET {{baseUrl}}
+Accept: {{json}}
+
+###
+
+### 🔍 Get product by ID
+GET {{baseUrl}}/search/product-id/3723bc2e-21fd-42ab-9cb5-6ba9cbe4c25d
+Accept: {{json}}
+
+###
+
+### 🔎 Search products by name or category
+GET {{baseUrl}}/products/search/chair
+Accept: {{json}}
+
+###
+
+### ➕ Add a new product
+POST {{baseUrl}}/
+Content-Type: {{json}}
+
+{
+  "productName": "Sofaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "category": "Furniture",
+  "unitPrice": 149.99,
+  "quantityInStock": 50
+}
+
+###
+
+### ✏️ Update an existing product
+PUT {{baseUrl}}/
+Content-Type: {{json}}
+
+{
+  "productID": "176bcb13-b320-4d31-975d-964b89c657aa",
+  "productName": "Sofa (Updated)",
+  "category": "Furniture",
+  "unitPrice": 129.99,
+  "quantityInStock": 45
+}
+
+###
+
+### ❌ Delete a product
+DELETE {{baseUrl}}/6f41207a-0b55-4c81-9f1d-63efe77df6a0
+Accept: {{json}}
