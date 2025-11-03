@@ -3,6 +3,7 @@ using DataAccessLayer.Repositories;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
 
 namespace DataAccessLayer
 {
@@ -21,6 +22,18 @@ namespace DataAccessLayer
             });
 
             services.AddTransient<IProductsRepository, ProductsRepository>();
+            return services;
+        }
+
+        public static async Task<IServiceProvider> InitializeDatabase<TLogCategoryName>(this IServiceProvider services)
+        {
+            if (services == null)
+            {
+                throw new ArgumentNullException(nameof(services));
+            }
+            var logger = services.GetRequiredService<ILogger<TLogCategoryName>>();
+            await DatabaseInitializer.InitializeAsync(services, logger);
+
             return services;
         }
     }
