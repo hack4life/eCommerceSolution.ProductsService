@@ -22,6 +22,7 @@ namespace DataAccessLayer.Repositories
 
         public async Task<Product?> AddProductAsync(Product product)
         {
+            product.ProductID = Guid.NewGuid();
             dbContext.Products.Add(product);
             await dbContext.SaveChangesAsync();
             return product;
@@ -58,5 +59,9 @@ namespace DataAccessLayer.Repositories
             return (affectedRowsCount > 0);
         }
 
+        public async Task<IEnumerable<Product?>> GetProductsByConditionAsync(Expression<Func<Product, bool>> condition)
+        {
+            return await dbContext.Products.Where(condition).ToListAsync();
+        }
     }
 }
